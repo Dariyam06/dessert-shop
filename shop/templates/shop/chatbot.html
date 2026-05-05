@@ -1,0 +1,139 @@
+{% extends 'shop/base.html' %}
+{% block title %}AI Көмекші{% endblock %}
+
+{% block content %}
+<div style="padding: 80px 0 60px; text-align: center; background: var(--cream);">
+    <p style="font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 15px;">Sweet Cake</p>
+    <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase;">
+        AI Көмекші
+    </h1>
+    <p style="font-size: 12px; color: var(--gray); letter-spacing: 2px; margin-top: 15px;">Десерт таңдауда көмек аламын</p>
+</div>
+
+<section style="padding: 60px 0;">
+    <div class="container" style="max-width: 800px;">
+
+        <!-- Чат терезесі -->
+        <div id="chat-box" style="height: 500px; overflow-y: auto; padding: 30px; border: 1px solid #e8e0d8; margin-bottom: 20px; background: white;">
+
+            <!-- Бот сәлемі -->
+            <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                <div style="width: 44px; height: 44px; background: var(--dark); border-radius: 50%;
+                            display: flex; align-items: center; justify-content: center;
+                            color: white; font-size: 18px; flex-shrink: 0;">🤖</div>
+                <div style="background: var(--cream); padding: 15px 20px; max-width: 75%;
+                            border-radius: 3px; font-size: 13px; color: var(--dark); line-height: 1.8; letter-spacing: 0.5px;">
+                    Сәлем! Мен Sweet Cake дүкенінің AI көмекшісімін. Қандай десерт іздеп жүрсіз?
+                </div>
+            </div>
+
+            {% for msg in chat_history %}
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 25px;">
+                <div style="background: var(--dark); color: white; padding: 15px 20px;
+                            max-width: 75%; border-radius: 3px; font-size: 13px; line-height: 1.8;">
+                    {{ msg.message }}
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                <div style="width: 44px; height: 44px; background: var(--dark); border-radius: 50%;
+                            display: flex; align-items: center; justify-content: center;
+                            color: white; font-size: 18px; flex-shrink: 0;">🤖</div>
+                <div style="background: var(--cream); padding: 15px 20px; max-width: 75%;
+                            border-radius: 3px; font-size: 13px; color: var(--dark); line-height: 1.8; letter-spacing: 0.5px;">
+                    {{ msg.response }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Жылдам сұрақтар -->
+      <!-- Жылдам сұрақтар -->
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+    <button onclick="quickAsk('Торттарыңыз қандай?')" style="padding: 8px 20px; background: var(--cream); border: 1px solid #e8e0d8; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 1px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='var(--dark)'; this.style.color='white';" onmouseout="this.style.background='var(--cream)'; this.style.color='var(--dark)';">Торттарыңыз қандай?</button>
+    <button onclick="quickAsk('Ең танымал десерт?')" style="padding: 8px 20px; background: var(--cream); border: 1px solid #e8e0d8; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 1px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='var(--dark)'; this.style.color='white';" onmouseout="this.style.background='var(--cream)'; this.style.color='var(--dark)';">Ең танымал десерт?</button>
+    <button onclick="quickAsk('Туған күнге не ұсынасыз?')" style="padding: 8px 20px; background: var(--cream); border: 1px solid #e8e0d8; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 1px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='var(--dark)'; this.style.color='white';" onmouseout="this.style.background='var(--cream)'; this.style.color='var(--dark)';">Туған күнге не ұсынасыз?</button>
+    <button onclick="quickAsk('Жеткізу бар ма?')" style="padding: 8px 20px; background: var(--cream); border: 1px solid #e8e0d8; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 1px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='var(--dark)'; this.style.color='white';" onmouseout="this.style.background='var(--cream)'; this.style.color='var(--dark)';">Жеткізу бар ма?</button>
+    <button onclick="quickAsk('Баға қандай?')" style="padding: 8px 20px; background: var(--cream); border: 1px solid #e8e0d8; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 1px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='var(--dark)'; this.style.color='white';" onmouseout="this.style.background='var(--cream)'; this.style.color='var(--dark)';">Баға қандай?</button>
+</div>
+
+        <!-- Input -->
+        <div style="display: flex; gap: 0; border: 1px solid #e8e0d8;">
+            <input type="text" id="user-input"
+                   placeholder="Хабарламаңызды жазыңыз..."
+                   style="flex: 1; padding: 18px 20px; border: none; font-family: 'Montserrat', sans-serif;
+                          font-size: 13px; outline: none; letter-spacing: 0.5px;">
+            <button onclick="sendMessage()" class="btn-dark" style="color: white; border-radius: 0; padding: 18px 35px;">
+                Жіберу
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+function getCookie(name) {
+    let value = `; ${document.cookie}`;
+    let parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+}
+
+async function sendMessage() {
+    const input = document.getElementById('user-input');
+    const message = input.value.trim();
+    if (!message) return;
+    const chatBox = document.getElementById('chat-box');
+
+    chatBox.innerHTML += `
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 25px;">
+            <div style="background: var(--dark, #1a1a1a); color: white; padding: 15px 20px;
+                        max-width: 75%; border-radius: 3px; font-size: 13px; line-height: 1.8;">
+                ${message}
+            </div>
+        </div>`;
+
+    input.value = '';
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    chatBox.innerHTML += `
+        <div id="loading" style="display: flex; gap: 15px; margin-bottom: 25px;">
+            <div style="width: 44px; height: 44px; background: #1a1a1a; border-radius: 50%;
+                        display: flex; align-items: center; justify-content: center; color: white; font-size: 18px;">🤖</div>
+            <div style="background: #f5f0eb; padding: 15px 20px; border-radius: 3px; font-size: 13px; color: #888;">
+                ✦ ✦ ✦
+            </div>
+        </div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    try {
+        const resp = await fetch('/chatbot/api/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+            body: JSON.stringify({message})
+        });
+        const data = await resp.json();
+        document.getElementById('loading').remove();
+
+        chatBox.innerHTML += `
+            <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                <div style="width: 44px; height: 44px; background: #1a1a1a; border-radius: 50%;
+                            display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; flex-shrink: 0;">🤖</div>
+                <div style="background: #f5f0eb; padding: 15px 20px; max-width: 75%;
+                            border-radius: 3px; font-size: 13px; line-height: 1.8; letter-spacing: 0.5px;">
+                    ${data.response}
+                </div>
+            </div>`;
+    } catch(e) {
+        document.getElementById('loading').remove();
+    }
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function quickAsk(text) {
+    document.getElementById('user-input').value = text;
+    sendMessage();
+}
+
+document.getElementById('user-input').addEventListener('keypress', e => {
+    if (e.key === 'Enter') sendMessage();
+});
+</script>
+{% endblock %}

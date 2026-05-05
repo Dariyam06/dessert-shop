@@ -1,0 +1,61 @@
+{% extends 'shop/base.html' %}
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div style="padding: 80px 0 60px; text-align: center; background: var(--cream);">
+    <p style="font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 15px;">Sweet Cake</p>
+    <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase;">
+        Каталог
+    </h1>
+</div>
+
+<!-- CATEGORY FILTER -->
+<div style="border-top: 1px solid #e8e0d8; border-bottom: 1px solid #e8e0d8; background: white;">
+    <div class="container" style="display: flex; gap: 0; overflow-x: auto;">
+        <a href="{% url 'catalog' %}"
+           style="padding: 18px 35px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+                  text-decoration: none; border-right: 1px solid #e8e0d8; white-space: nowrap;
+                  color: {% if not selected_category %}var(--dark){% else %}var(--gray){% endif %};
+                  border-bottom: {% if not selected_category %}2px solid var(--dark){% else %}none{% endif %};">
+            Барлығы
+        </a>
+        {% for cat in categories %}
+        <a href="{% url 'catalog' %}?category={{ cat.id }}"
+           style="padding: 18px 35px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+                  text-decoration: none; border-right: 1px solid #e8e0d8; white-space: nowrap;
+                  color: {% if selected_category.id == cat.id %}var(--dark){% else %}var(--gray){% endif %};
+                  border-bottom: {% if selected_category.id == cat.id %}2px solid var(--dark){% else %}none{% endif %};">
+            {{ cat.name }}
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<div style="padding: 2px 0;">
+    <div class="products-grid" style="gap: 2px;">
+        {% for product in products %}
+        <a href="{% url 'product_detail' product.pk %}" style="text-decoration: none;">
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="no-image">🍰</div>
+                {% endif %}
+                <div class="card-overlay">
+                    <div class="card-name">{{ product.name }}</div>
+                    <div class="card-price">{{ product.price }} ₸</div>
+                </div>
+            </div>
+        </a>
+        {% empty %}
+        <div style="grid-column: 1/-1; text-align: center; padding: 100px; color: var(--gray);">
+            <p style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase;">Өнімдер жоқ</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

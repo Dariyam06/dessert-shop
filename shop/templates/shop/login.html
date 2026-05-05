@@ -1,0 +1,31 @@
+{% extends 'shop/base.html' %}
+{% block title %}Кіру{% endblock %}
+
+{% block content %}
+<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; background: var(--cream);">
+    <div style="width: 100%; max-width: 440px; padding: 60px; background: white;">
+        <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300;
+                   letter-spacing: 3px; text-transform: uppercase; text-align: center; margin-bottom: 50px;">
+            Кіру
+        </h1>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Пайдаланушы аты</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>Құпия сөз</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn-dark" style="color: white; width: 100%; margin-top: 30px; font-size: 11px;">
+                Кіру
+            </button>
+        </form>
+        <p style="text-align: center; margin-top: 30px; font-size: 12px; color: var(--gray); letter-spacing: 1px;">
+            Тіркелмедіңіз бе?
+            <a href="{% url 'register' %}" style="color: var(--dark); text-decoration: underline;">Тіркелу</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

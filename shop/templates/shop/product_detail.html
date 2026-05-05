@@ -1,0 +1,87 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh;">
+
+    <!-- СУРЕТ -->
+    <div style="position: relative; background: var(--cream);">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                 style="width: 100%; height: 100%; object-fit: cover; min-height: 600px;">
+        {% else %}
+            <div style="width: 100%; min-height: 600px; display: flex; align-items: center;
+            justify-content: center; background: var(--cream);">
+    <img src="https://em-content.zobj.net/source/apple/391/birthday-cake_1f382.png"
+         style="width: 280px; height: 280px; object-fit: contain;
+                filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+                animation: float 3s ease-in-out infinite;">
+</div>
+        {% endif %}
+    </div>
+
+    <!-- АҚПАРАТ -->
+    <div style="padding: 80px 60px; display: flex; flex-direction: column; justify-content: center;">
+
+        <a href="{% url 'catalog' %}" style="font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+                                              color: var(--gray); text-decoration: none; margin-bottom: 40px; display: block;">
+            ← Каталог
+        </a>
+
+        <p style="font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 15px;">
+            {{ product.category.name }}
+        </p>
+
+        <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300;
+                   letter-spacing: 3px; text-transform: uppercase; line-height: 1.1; margin-bottom: 30px;">
+            {{ product.name }}
+        </h1>
+
+        <p style="font-size: 36px; font-weight: 300; color: var(--dark); margin-bottom: 30px; letter-spacing: 2px;">
+            {{ product.price }} ₸
+        </p>
+
+        <p style="font-size: 13px; color: var(--gray); line-height: 2; letter-spacing: 0.5px; margin-bottom: 50px;">
+            {{ product.description }}
+        </p>
+
+        <div style="display: flex; gap: 15px; flex-direction: column; max-width: 350px;">
+            {% if user.is_authenticated %}
+                <a href="{% url 'add_to_cart' product.pk %}"
+                   class="btn-dark" style="color: white; text-align: center;">
+                    🛒 Себетке қосу
+                </a>
+                <a href="{% url 'order' %}"
+                   class="btn-outline-dark" style="text-align: center;">
+                    Тапсырыс беру
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}"
+                   class="btn-dark" style="color: white; text-align: center;">
+                    Кіру / Тіркелу
+                </a>
+            {% endif %}
+        </div>
+
+        <!-- ЕРЕКШЕЛІКТЕР -->
+        <div style="margin-top: 50px; border-top: 1px solid #e8e0d8; padding-top: 30px;">
+            <div style="display: flex; gap: 40px;">
+                <div>
+                    <p style="font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 5px;">Жеткізу</p>
+                    <p style="font-size: 12px; letter-spacing: 1px;">Алматы бойынша</p>
+                </div>
+                <div>
+                    <p style="font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 5px;">Жасалу уақыты</p>
+                    <p style="font-size: 12px; letter-spacing: 1px;">1-2 күн</p>
+                </div>
+                <div>
+                    <p style="font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 5px;">Категория</p>
+                    <p style="font-size: 12px; letter-spacing: 1px;">{{ product.category.name }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'shop/base.html' %}
+{% block title %}Тапсырыс қабылданды{% endblock %}
+
+{% block content %}
+<div style="min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--cream);">
+    <div>
+        <p style="font-size: 80px; margin-bottom: 30px;">🎉</p>
+        <p style="font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px;">Sweet Cake</p>
+        <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px;">
+            Тапсырыс қабылданды
+        </h1>
+        <p style="font-size: 13px; color: var(--gray); letter-spacing: 1px; margin-bottom: 50px; line-height: 2;">
+            Біз жақын арада сізге хабарласамыз. Рахмет!
+        </p>
+        <a href="{% url 'home' %}" class="btn-dark" style="color: white;">Басты бетке оралу</a>
+    </div>
+</div>
+{% endblock %}
